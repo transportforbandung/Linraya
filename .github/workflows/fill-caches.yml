@@ -1,0 +1,53 @@
+name: Fill API caches (slow)
+
+# Nominatim names for stops on unnamed roads (4 requests/min) and
+# openrouteservice walking distances for transfers (500 requests/day).
+# Results are committed to data/cache/ and used by the next build.
+on:
+  workflow_dispatch:
+    inputs:
+      nominatim_max:
+        description: 'Max Nominatim lookups this run (4 per minute)'
+        default: '200'
+      ors_max:
+        description: 'Max openrouteservice matrix requests this run (free plan: 500/day)'
+        default: '450'
+
+permissions:
+  contents: write
+
+jobs:
+  fill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: transportforbandung/transportforbandung.github.io
+          path: tfb
+          sparse-checkout: |
+            route-data/routes.json
+            route-data/osm
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - run: node pipeline/import-tfb.mjs --from-dir tfb
+      - run: node pipeline/build-network.mjs
+      - name: Nominatim
+        run: node tools/fill-nominatim.mjs --max ${{ inputs.nominatim_max }}
+      # A step's own env is not visible in its `if`: check for the key in the script.
+      - name: openrouteservice
+        env:
+          ORS_API_KEY: ${{ secrets.ORS_API_KEY }}
+        run: |
+          if [ -z "$ORS_API_KEY" ]; then echo "No ORS_API_KEY secret: skipped"; exit 0; fi
+          node tools/fill-ors-cache.mjs --max ${{ inputs.ors_max }}
+      - name: Commit caches
+        run: |
+          git config user.name "GitHub Actions"
+          git config user.email "actions@github.com"
+          git add data/cache
+          git commit -m "Data: fill API caches" || echo "No changes"
+          git push

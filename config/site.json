@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "note": "App settings that are not routing data.",
+  "reportFormUrl": null,
+  "reportFormNote": "Google Apps Script URL for Laporkan; null hides the button until TfB sets it up.",
+  "photonUrl": "https://photon.komoot.io/api/",
+  "bbox": {
+    "note": "PLACEHOLDER: rough Cekungan Bandung box, used to bias online search and the start view",
+    "south": -7.25,
+    "west": 107.3,
+    "north": -6.7,
+    "east": 107.95
+  },
+  "startView": {
+    "lat": -6.9147,
+    "lon": 107.6098,
+    "zoom": 12
+  }
+}

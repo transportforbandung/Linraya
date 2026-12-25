@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Linraya stations.json",
+  "type": "object",
+  "required": [
+    "stations"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer"
+    },
+    "note": {
+      "type": "string"
+    },
+    "stations": {
+      "type": "object",
+      "patternProperties": {
+        "^[a-z0-9-]+$": {
+          "type": "object",
+          "required": [
+            "name",
+            "entrances"
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "gapekaCode": {
+              "type": "string"
+            },
+            "osmStopNode": {
+              "type": "integer"
+            },
+            "osmStopArea": {
+              "type": "integer"
+            },
+            "minBeforeDepartureMin": {
+              "type": "number",
+              "minimum": 0
+            },
+            "placeholder": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "entrances": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "name",
+                  "lat",
+                  "lon"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "use": {
+                    "enum": [
+                      "entry",
+                      "exit",
+                      "both"
+                    ],
+                    "description": "entry: boarding only; exit: leaving only; both (default)."
+                  },
+                  "lat": {
+                    "type": "number",
+                    "minimum": -8,
+                    "maximum": -6
+                  },
+                  "lon": {
+                    "type": "number",
+                    "minimum": 106,
+                    "maximum": 109
+                  },
+                  "toPlatformMin": {
+                    "type": "number",
+                    "minimum": 0,
+                    "description": "Door to platform in minutes, gates and stairs included. Only for entrances without gates."
+                  },
+                  "gates": {
+                    "type": "array",
+                    "minItems": 1,
+                    "description": "Fare gates reachable from this point. Time to each = min, else walking distance between the two coordinates.",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "id"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "min": {
+                          "type": "number",
+                          "minimum": 0,
+                          "description": "Walk from this point to the gate in minutes (unpaid area), when distance at walking speed is wrong (stairs, queues)."
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "A street point open to the public (station door, gap in the fence). Without gates: toPlatformMin is the time to the platform. With gates: the fare gates it leads to."
+              }
+            },
+            "gates": {
+              "type": "array",
+              "description": "Fare gates between the unpaid and paid areas. A gate is reached from the entrances that list it.",
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "name",
+                  "lat",
+                  "lon"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "use": {
+                    "enum": [
+                      "entry",
+                      "exit",
+                      "both"
+                    ],
+                    "description": "entry: boarding only; exit: leaving only; both (default)."
+                  },
+                  "lat": {
+                    "type": "number",
+                    "minimum": -8,
+                    "maximum": -6
+                  },
+                  "lon": {
+                    "type": "number",
+                    "minimum": 106,
+                    "maximum": 109
+                  },
+                  "toPlatformMin": {
+                    "type": "number",
+                    "minimum": 0,
+                    "description": "Gate to platform in minutes (paid area)."
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

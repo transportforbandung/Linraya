@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Linraya aliases.json",
+  "type": "object",
+  "required": [
+    "aliases"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer"
+    },
+    "note": {
+      "type": "string"
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "lat",
+          "lon"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "alt": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "lat": {
+            "type": "number",
+            "minimum": -8,
+            "maximum": -6
+          },
+          "lon": {
+            "type": "number",
+            "minimum": 106,
+            "maximum": 109
+          },
+          "placeholder": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

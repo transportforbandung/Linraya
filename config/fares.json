@@ -1,0 +1,585 @@
+{
+  "schemaVersion": 1,
+  "note": "Fares set by TfB (Dec 2026). Products marked \"placeholder\": true are not filled in yet and show as \"Tarif belum tersedia\". The MJT 120-minute window is the rule from the spec. Train products (Commuter Line Bandung Raya, Garut, Siliwangi) set 14 Dec 2026; Siliwangi's base price is 0 because every ride is priced by its zones (2000 + 3000 through Cianjur).",
+  "placeholder": false,
+  "paymentMethods": {
+    "tunai": "Tunai",
+    "nontunai": "Non-tunai (kartu/QRIS)"
+  },
+  "passengerClasses": {
+    "umum": "Umum",
+    "pelajar": "Pelajar",
+    "lansia": "Lansia",
+    "difabel": "Difabel"
+  },
+  "products": {
+    "siliwangi": {
+      "name": "Siliwangi (Cipatat – Sukabumi)",
+      "ticketNote": "Tiket lewat aplikasi Access by KAI; bayar tunai hanya untuk lansia dan difabel.",
+      "pricing": {
+        "type": "trainService",
+        "zones": [
+          {
+            "id": "cipatat-cianjur",
+            "stations": [
+              "cipatat",
+              "cipeuyeum",
+              "ciranjang",
+              "cianjur"
+            ],
+            "price": 2000
+          },
+          {
+            "id": "cianjur-sukabumi",
+            "stations": [
+              "cianjur",
+              "cibeber",
+              "lampegan",
+              "cireungas",
+              "gandasoli",
+              "sukabumi"
+            ],
+            "price": 3000
+          }
+        ]
+      },
+      "prices": {
+        "umum": {
+          "nontunai": 0
+        },
+        "lansia": {
+          "tunai": 0,
+          "nontunai": 0
+        },
+        "difabel": {
+          "tunai": 0,
+          "nontunai": 0
+        }
+      },
+      "defaultClass": "umum",
+      "transfer": {
+        "type": "payEachBoarding"
+      }
+    },
+    "commuter-line-bandung-raya": {
+      "name": "Commuter Line Bandung Raya",
+      "ticketNote": "Tiket lewat aplikasi Access by KAI; bayar tunai hanya untuk lansia dan difabel.",
+      "pricing": {
+        "type": "trainService",
+        "services": [
+          {
+            "ifTrainServes": "purwakarta",
+            "price": 7000
+          }
+        ]
+      },
+      "prices": {
+        "umum": {
+          "nontunai": 5000
+        },
+        "lansia": {
+          "tunai": 5000,
+          "nontunai": 5000
+        },
+        "difabel": {
+          "tunai": 5000,
+          "nontunai": 5000
+        }
+      },
+      "defaultClass": "umum",
+      "transfer": {
+        "type": "payEachBoarding"
+      }
+    },
+    "commuter-line-garut": {
+      "name": "Commuter Line Garut",
+      "ticketNote": "Tiket lewat aplikasi Access by KAI; bayar tunai hanya untuk lansia dan difabel.",
+      "pricing": {
+        "type": "trainService",
+        "services": [
+          {
+            "ifTrainServes": "purwakarta",
+            "price": 8000
+          }
+        ],
+        "zones": [
+          {
+            "id": "cibatu-garut",
+            "stations": [
+              "cibatu",
+              "pasirjengkol",
+              "wanaraja",
+              "garut"
+            ],
+            "price": 6000
+          }
+        ]
+      },
+      "prices": {
+        "umum": {
+          "nontunai": 7000
+        },
+        "lansia": {
+          "tunai": 7000,
+          "nontunai": 7000
+        },
+        "difabel": {
+          "tunai": 7000,
+          "nontunai": 7000
+        }
+      },
+      "defaultClass": "umum",
+      "transfer": {
+        "type": "payEachBoarding"
+      }
+    },
+    "metro-jabar-trans": {
+      "name": "Metro Jabar Trans",
+      "pricing": {
+        "type": "flat"
+      },
+      "prices": {
+        "umum": {
+          "nontunai": 4900
+        },
+        "pelajar": {
+          "nontunai": 2000
+        },
+        "lansia": {
+          "nontunai": 2000
+        },
+        "difabel": {
+          "nontunai": 2000
+        }
+      },
+      "defaultClass": "umum",
+      "transfer": {
+        "type": "timeWindow",
+        "windowMin": 120,
+        "opensAt": "firstPayment",
+        "freeIf": "boardWithinWindow",
+        "products": [
+          "metro-jabar-trans"
+        ]
+      }
+    },
+    "trans-metro-bandung": {
+      "name": "Trans Metro Bandung",
+      "pricing": {
+        "type": "flat"
+      },
+      "prices": {
+        "umum": {
+          "tunai": 4000,
+          "nontunai": 3000
+        },
+        "pelajar": {
+          "tunai": 2000,
+          "nontunai": 1000
+        }
+      },
+      "defaultClass": "umum",
+      "transfer": {
+        "type": "payEachBoarding"
+      }
+    },
+    "bus-kota-damri": {
+      "name": "Bus Kota Damri",
+      "pricing": {
+        "type": "flat"
+      },
+      "prices": {
+        "umum": {
+          "tunai": 7000
+        }
+      },
+      "defaultClass": "umum",
+      "transfer": {
+        "type": "payEachBoarding"
+      }
+    },
+    "damri-jalur-2": {
+      "name": "Damri Jalur 2: Leuwipanjang – Ledeng",
+      "pricing": {
+        "type": "flat"
+      },
+      "prices": {
+        "umum": {
+          "tunai": 7000
+        }
+      },
+      "defaultClass": "umum",
+      "transfer": {
+        "type": "payEachBoarding"
+      }
+    },
+    "damri-jalur-6a": {
+      "name": "Damri Jalur 6A: Elang – Jatinangor",
+      "pricing": {
+        "type": "flat"
+      },
+      "prices": {
+        "umum": {
+          "tunai": 13000
+        }
+      },
+      "defaultClass": "umum",
+      "transfer": {
+        "type": "payEachBoarding"
+      }
+    },
+    "damri-jalur-8": {
+      "name": "Damri Jalur 8: Tanjungsari – Kebon Kalapa",
+      "pricing": {
+        "type": "flat"
+      },
+      "prices": {
+        "umum": {
+          "tunai": 14000
+        }
+      },
+      "defaultClass": "umum",
+      "transfer": {
+        "type": "payEachBoarding"
+      }
+    },
+    "damri-jalur-11": {
+      "name": "Damri Jalur 11: Leuwipanjang – Cibiru",
+      "pricing": {
+        "type": "flat"
+      },
+      "prices": {
+        "umum": {
+          "tunai": 8000
+        }
+      },
+      "defaultClass": "umum",
+      "transfer": {
+        "type": "payEachBoarding"
+      }
+    },
+    "damri-jalur-kbp": {
+      "name": "Damri Jalur KBP: Alun-alun Bandung – Kota Baru Parahyangan",
+      "pricing": {
+        "type": "flat"
+      },
+      "prices": {
+        "umum": {
+          "tunai": 13000
+        }
+      },
+      "defaultClass": "umum",
+      "transfer": {
+        "type": "payEachBoarding"
+      }
+    },
+    "angkot-kota-bandung": {
+      "name": "Angkot Kota Bandung",
+      "estimate": true,
+      "estimateRange": [
+        0.9,
+        1.3
+      ],
+      "pricing": {
+        "type": "distanceBands",
+        "bands": [
+          {
+            "upToKm": 1.5,
+            "add": 0
+          },
+          {
+            "upToKm": 3,
+            "add": 1000
+          },
+          {
+            "upToKm": 5,
+            "add": 2000
+          }
+        ],
+        "thenPerKm": 1000,
+        "max": 20000
+      },
+      "prices": {
+        "umum": {
+          "tunai": 3000
+        }
+      },
+      "defaultClass": "umum",
+      "transfer": {
+        "type": "payEachBoarding"
+      }
+    },
+    "angkot-kota-cimahi": {
+      "name": "Angkot Kota Cimahi",
+      "estimate": true,
+      "estimateRange": [
+        0.9,
+        1.3
+      ],
+      "pricing": {
+        "type": "distanceBands",
+        "bands": [
+          {
+            "upToKm": 1.5,
+            "add": 0
+          },
+          {
+            "upToKm": 3,
+            "add": 1000
+          },
+          {
+            "upToKm": 5,
+            "add": 2000
+          }
+        ],
+        "thenPerKm": 1000,
+        "max": 20000
+      },
+      "prices": {
+        "umum": {
+          "tunai": 3000
+        }
+      },
+      "defaultClass": "umum",
+      "transfer": {
+        "type": "payEachBoarding"
+      }
+    },
+    "angkot-kabupaten-bandung": {
+      "name": "Angkot Kabupaten Bandung",
+      "estimate": true,
+      "estimateRange": [
+        0.8,
+        1.3
+      ],
+      "pricing": {
+        "type": "distanceBands",
+        "bands": [
+          {
+            "upToKm": 1.5,
+            "add": 0
+          },
+          {
+            "upToKm": 3,
+            "add": 1000
+          },
+          {
+            "upToKm": 5,
+            "add": 2000
+          }
+        ],
+        "thenPerKm": 700,
+        "max": 20000
+      },
+      "prices": {
+        "umum": {
+          "tunai": 3000
+        }
+      },
+      "defaultClass": "umum",
+      "transfer": {
+        "type": "payEachBoarding"
+      }
+    },
+    "angkot-kabupaten-bandung-barat": {
+      "name": "Angkot Kabupaten Bandung Barat",
+      "estimate": true,
+      "estimateRange": [
+        0.8,
+        1.3
+      ],
+      "pricing": {
+        "type": "distanceBands",
+        "bands": [
+          {
+            "upToKm": 1.5,
+            "add": 0
+          },
+          {
+            "upToKm": 3,
+            "add": 1000
+          },
+          {
+            "upToKm": 5,
+            "add": 2000
+          }
+        ],
+        "thenPerKm": 700,
+        "max": 20000
+      },
+      "prices": {
+        "umum": {
+          "tunai": 3000
+        }
+      },
+      "defaultClass": "umum",
+      "transfer": {
+        "type": "payEachBoarding"
+      }
+    },
+    "angkot-lintas-wilayah-akdp": {
+      "name": "Angkot Lintas Wilayah (AKDP)",
+      "estimate": true,
+      "estimateRange": [
+        0.8,
+        1.3
+      ],
+      "pricing": {
+        "type": "distanceBands",
+        "bands": [
+          {
+            "upToKm": 1.5,
+            "add": 0
+          },
+          {
+            "upToKm": 3,
+            "add": 1000
+          },
+          {
+            "upToKm": 5,
+            "add": 2000
+          }
+        ],
+        "thenPerKm": 700,
+        "max": 20000
+      },
+      "prices": {
+        "umum": {
+          "tunai": 3000
+        }
+      },
+      "defaultClass": "umum",
+      "transfer": {
+        "type": "payEachBoarding"
+      }
+    },
+    "elf-dan-bus-lainnya": {
+      "name": "Elf dan Bus Lainnya",
+      "placeholder": true,
+      "estimate": true,
+      "estimateRange": [
+        0.8,
+        1.3
+      ],
+      "pricing": {
+        "type": "flat"
+      },
+      "prices": {
+        "umum": {
+          "tunai": 0
+        }
+      },
+      "defaultClass": "umum",
+      "transfer": {
+        "type": "payEachBoarding"
+      }
+    },
+    "elf-936": {
+      "name": "Elf 936: Leuwipanjang – Ciwidey",
+      "pricing": {
+        "type": "flat"
+      },
+      "prices": {
+        "umum": {
+          "tunai": 20000
+        }
+      },
+      "defaultClass": "umum",
+      "transfer": {
+        "type": "payEachBoarding"
+      }
+    },
+    "elf-940": {
+      "name": "Elf 940: Kalapa – Majalaya",
+      "pricing": {
+        "type": "flat"
+      },
+      "prices": {
+        "umum": {
+          "tunai": 12000
+        }
+      },
+      "defaultClass": "umum",
+      "transfer": {
+        "type": "payEachBoarding"
+      }
+    },
+    "elf-tegallega-pangalengan": {
+      "name": "Elf: Tegallega – Pangalengan",
+      "pricing": {
+        "type": "flat"
+      },
+      "prices": {
+        "umum": {
+          "tunai": 20000
+        }
+      },
+      "defaultClass": "umum",
+      "transfer": {
+        "type": "payEachBoarding"
+      }
+    },
+    "elf-cibeureum-bunijaya": {
+      "name": "Elf: Cibeureum – Bunijaya",
+      "pricing": {
+        "type": "flat"
+      },
+      "prices": {
+        "umum": {
+          "tunai": 30000
+        }
+      },
+      "defaultClass": "umum",
+      "transfer": {
+        "type": "payEachBoarding"
+      }
+    },
+    "madona": {
+      "name": "Madona: Leuwipanjang – Sindangkerta",
+      "pricing": {
+        "type": "flat"
+      },
+      "prices": {
+        "umum": {
+          "tunai": 30000
+        }
+      },
+      "defaultClass": "umum",
+      "transfer": {
+        "type": "payEachBoarding"
+      }
+    },
+    "kobutri": {
+      "name": "Kobutri: Ciroyom – Cipeundeuy",
+      "pricing": {
+        "type": "flat"
+      },
+      "prices": {
+        "umum": {
+          "tunai": 30000
+        }
+      },
+      "defaultClass": "umum",
+      "transfer": {
+        "type": "payEachBoarding"
+      }
+    },
+    "shuttle-berjadwal": {
+      "name": "Shuttle Berjadwal",
+      "placeholder": true,
+      "pricing": {
+        "type": "flat"
+      },
+      "prices": {
+        "umum": {
+          "tunai": 0,
+          "nontunai": 0
+        }
+      },
+      "defaultClass": "umum",
+      "transfer": {
+        "type": "payEachBoarding"
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "linraya",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Linraya: free public transport navigator for Cekungan Bandung (Transport for Bandung)",
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "scripts": {
+    "validate": "node pipeline/validate-config.mjs",
+    "build:data": "node pipeline/build-network.mjs",
+    "build:site": "node tools/build-site.mjs",
+    "build": "node pipeline/build-network.mjs && node tools/build-site.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "bench": "node tests/bench.mjs",
+    "serve": "node tools/serve.mjs dist 8080"
+  },
+  "dependencies": {
+    "@fontsource-variable/urbanist": "5.3.1",
+    "maplibre-gl": "5.24.1"
+  }
+}

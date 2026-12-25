@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Linraya quality.json (service quality standard, points only; meanings in docs/quality-standard.md)",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "elements",
+    "ratings",
+    "priority",
+    "trip"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "enum": [
+        1
+      ]
+    },
+    "placeholder": {
+      "type": "boolean"
+    },
+    "note": {
+      "type": "string"
+    },
+    "guideline": {
+      "type": "string"
+    },
+    "elements": {
+      "type": "object",
+      "patternProperties": {
+        "^[a-z0-9-]+$": {
+          "type": "object",
+          "required": [
+            "points"
+          ],
+          "properties": {
+            "points": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "ratedAs": {
+              "enum": [
+                "points",
+                "minRideKm"
+              ],
+              "description": "points (default): services are rated with one of the allowed points. minRideKm: services are rated with the shortest ride length in km they are preferred for; a ride at least that long earns the highest points, a shorter one the lowest."
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "ratings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "minScore"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "label": {
+            "type": "string"
+          },
+          "minScore": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "priority": {
+      "type": "object",
+      "required": [
+        "atScore0",
+        "atScore100"
+      ],
+      "properties": {
+        "note": {
+          "type": "string"
+        },
+        "atScore0": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 3
+        },
+        "atScore100": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 3
+        }
+      },
+      "additionalProperties": false
+    },
+    "trip": {
+      "type": "object",
+      "properties": {
+        "note": {
+          "type": "string"
+        },
+        "perTransfer": {
+          "type": "number",
+          "minimum": 0
+        },
+        "walkFreeM": {
+          "type": "number",
+          "minimum": 0
+        },
+        "walkPer100m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "waitFreeMin": {
+          "type": "number",
+          "minimum": 0
+        },
+        "waitPerMin": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

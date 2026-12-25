@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "placeholder": true,
+  "note": "Linraya service quality standard (BRT Standard style). Machine copy: element IDs and the points each level may take. What each level means is in the guideline, docs/quality-standard.md; keep both in step. Services are rated in networks.json under \"quality\" with points (route > network > modeDefaults, per element). Score = points / maximum x 100 and sets routing priority. The hand-set modeDefaults priorities this replaced (train 0.4, bus 0.8, angkot 1.2, shuttle 1.4, minibus 1.5) were removed on 14 Dec 2026; an incompletely rated service now gets a neutral 1.0. Element structure agreed with Naufal 14 Dec 2026 (IDs in English since 14 Dec; leg-length added 14 Dec as a trial, rated in km since 14 Dec: the shortest ride the service is preferred for); points not given by Naufal, the thresholds, the priority line and the trip deductions are PLACEHOLDERS.",
+  "guideline": "docs/quality-standard.md",
+  "elements": {
+    "dedicated-lane": { "points": [20, 10, 0] },
+    "boarding-point": { "points": [10, 5, 0] },
+    "level-boarding": { "points": [5, 2, 0] },
+    "air-conditioning": { "points": [8, 4, 0] },
+    "accessibility": { "points": [6, 3, 0] },
+    "closed-doors": { "points": [4, 0] },
+    "operation": { "points": [15, 12, 9, 4, 0] },
+    "fare-clarity": { "points": [8, 5, 0] },
+    "payment-methods": { "points": [4, 2, 0] },
+    "route-information": { "points": [6, 4, 2, 0] },
+    "leg-length": { "points": [10, 0], "ratedAs": "minRideKm" }
+  },
+  "ratings": [
+    { "id": "gold", "label": "Gold", "minScore": 85 },
+    { "id": "silver", "label": "Silver", "minScore": 70 },
+    { "id": "bronze", "label": "Bronze", "minScore": 55 },
+    { "id": "basic", "label": "Basic", "minScore": 0 }
+  ],
+  "priority": {
+    "note": "Routing priority (multiplier on ride time, lower = preferred) is a straight line between these two points. An explicit priority on a route or network still wins.",
+    "atScore0": 1.4,
+    "atScore100": 0.4
+  },
+  "trip": {
+    "note": "A suggested trip's score (processing only, never shown): ride-time-weighted average of its services' scores, minus these deductions, clamped to 0-100.",
+    "perTransfer": 5,
+    "walkFreeM": 400,
+    "walkPer100m": 1,
+    "waitFreeMin": 5,
+    "waitPerMin": 0.5
+  }
+}

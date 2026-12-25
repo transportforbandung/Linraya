@@ -1,0 +1,95 @@
+name: Build and deploy Linraya
+
+on:
+  workflow_dispatch:
+  schedule:
+    # TfB's "Update Route Data" runs Sunday 00:00 UTC and takes about 3.5 h; start after it.
+    - cron: "17 5 * * 0"
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Linraya
+        uses: actions/checkout@v7
+
+      # Only the route data, not the whole TfB site (route-data alone is ~240 MB with zips and SHP).
+      - name: Checkout TfB route data (sparse)
+        uses: actions/checkout@v7
+        with:
+          repository: transportforbandung/transportforbandung.github.io
+          path: tfb
+          sparse-checkout: |
+            route-data/routes.json
+            route-data/update-report.json
+            route-data/osm
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+
+      - run: npm ci
+
+      - name: Add new TfB routes to networks.json (keeps hand edits)
+        run: node tools/build-networks-config.mjs tfb --merge
+
+      - name: Import route data from TfB
+        run: node pipeline/import-tfb.mjs --from-dir tfb
+
+      - name: Validate config against JSON Schemas
+        run: npm run validate
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Build network data (validation report included)
+        run: npm run build:data
+
+      - name: Build site
+        run: npm run build:site
+
+      - name: Upload validation report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: validation-report
+          path: build/report/
+
+      # Needs repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID, and a
+      # Cloudflare Pages project named "linraya". Pull requests get a preview URL.
+      # A step's own env is not visible in its `if`, and secrets cannot be read there:
+      # check for the token in a step of its own (prints only true/false).
+      - name: Check for Cloudflare token
+        id: cf
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: if [ -n "$CF_TOKEN" ]; then echo "ok=true"; else echo "ok=false"; fi >> "$GITHUB_OUTPUT"
+
+      - name: Deploy to Cloudflare Pages
+        if: steps.cf.outputs.ok == 'true' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=linraya --branch=${{ github.head_ref || github.ref_name }}
+
+      - name: Commit config and import report
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          git config user.name "GitHub Actions"
+          git config user.email "actions@github.com"
+          git add config/networks.json data/tfb/import-report.json
+          git commit -m "Data: import route data from TfB" || echo "No changes"
+          git push

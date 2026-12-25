@@ -1,0 +1,316 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Linraya fares.json",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "products"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer"
+    },
+    "note": {
+      "type": "string"
+    },
+    "placeholder": {
+      "type": "boolean"
+    },
+    "paymentMethods": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "passengerClasses": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "products": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "name",
+          "pricing",
+          "prices",
+          "transfer"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "ticketNote": {
+            "type": "string"
+          },
+          "estimate": {
+            "type": "boolean"
+          },
+          "estimateRange": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2
+          },
+          "defaultClass": {
+            "type": "string"
+          },
+          "prices": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          },
+          "pricing": {
+            "oneOf": [
+              {
+                "type": "object",
+                "required": [
+                  "type"
+                ],
+                "properties": {
+                  "type": {
+                    "enum": [
+                      "flat"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "required": [
+                  "type",
+                  "baseKm",
+                  "perKm"
+                ],
+                "properties": {
+                  "type": {
+                    "enum": [
+                      "distance"
+                    ]
+                  },
+                  "baseKm": {
+                    "type": "number"
+                  },
+                  "perKm": {
+                    "type": "number"
+                  },
+                  "min": {
+                    "type": "number"
+                  },
+                  "max": {
+                    "type": "number"
+                  },
+                  "roundTo": {
+                    "type": "number"
+                  }
+                },
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "required": [
+                  "type",
+                  "table"
+                ],
+                "properties": {
+                  "type": {
+                    "enum": [
+                      "stationTable"
+                    ]
+                  },
+                  "table": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "number"
+                      }
+                    }
+                  }
+                },
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "required": [
+                  "type",
+                  "bands"
+                ],
+                "properties": {
+                  "type": {
+                    "enum": [
+                      "distanceBands"
+                    ]
+                  },
+                  "bands": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "upToKm",
+                        "add"
+                      ],
+                      "properties": {
+                        "upToKm": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "add": {
+                          "type": "number",
+                          "minimum": 0
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  "thenPerKm": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "min": {
+                    "type": "number"
+                  },
+                  "max": {
+                    "type": "number"
+                  }
+                },
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "required": [
+                  "type"
+                ],
+                "properties": {
+                  "type": {
+                    "enum": [
+                      "trainService"
+                    ]
+                  },
+                  "services": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "ifTrainServes",
+                        "price"
+                      ],
+                      "properties": {
+                        "ifTrainServes": {
+                          "type": "string"
+                        },
+                        "price": {
+                          "type": "number",
+                          "minimum": 0
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  "zones": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "stations",
+                        "price"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "stations": {
+                          "type": "array",
+                          "minItems": 2,
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "price": {
+                          "type": "number",
+                          "minimum": 0
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          },
+          "transfer": {
+            "oneOf": [
+              {
+                "type": "object",
+                "required": [
+                  "type"
+                ],
+                "properties": {
+                  "type": {
+                    "enum": [
+                      "payEachBoarding"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "required": [
+                  "type",
+                  "windowMin",
+                  "products"
+                ],
+                "properties": {
+                  "type": {
+                    "enum": [
+                      "timeWindow"
+                    ]
+                  },
+                  "windowMin": {
+                    "type": "number",
+                    "minimum": 1
+                  },
+                  "opensAt": {
+                    "enum": [
+                      "firstPayment"
+                    ]
+                  },
+                  "freeIf": {
+                    "enum": [
+                      "boardWithinWindow"
+                    ]
+                  },
+                  "products": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          },
+          "placeholder": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

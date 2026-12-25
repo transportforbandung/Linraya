@@ -1,0 +1,238 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Linraya routing.json",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "walking",
+    "weights",
+    "profiles",
+    "speedsKmh"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer"
+    },
+    "note": {
+      "type": "string"
+    },
+    "placeholder": {
+      "type": "boolean"
+    },
+    "walking": {
+      "type": "object",
+      "required": [
+        "speedKmh",
+        "detourFactor",
+        "access",
+        "transfer",
+        "station"
+      ],
+      "properties": {
+        "speedKmh": {
+          "type": "number",
+          "minimum": 1
+        },
+        "detourFactor": {
+          "type": "number",
+          "minimum": 1
+        },
+        "access": {
+          "type": "object",
+          "required": [
+            "softM",
+            "hardM"
+          ],
+          "properties": {
+            "softM": {
+              "type": "number",
+              "minimum": 0
+            },
+            "hardM": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "transfer": {
+          "type": "object",
+          "required": [
+            "softM",
+            "hardM"
+          ],
+          "properties": {
+            "softM": {
+              "type": "number",
+              "minimum": 0
+            },
+            "hardM": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "station": {
+          "type": "object",
+          "required": [
+            "softM",
+            "hardM"
+          ],
+          "properties": {
+            "softM": {
+              "type": "number",
+              "minimum": 0
+            },
+            "hardM": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "walkOnlyMaxM": {
+          "type": "number"
+        },
+        "toleranceFactors": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0.1
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "weights": {
+      "type": "object",
+      "required": [
+        "wait",
+        "walk",
+        "transferPenaltyMin",
+        "valueOfTimeRpPerMin"
+      ],
+      "properties": {
+        "wait": {
+          "type": "number"
+        },
+        "initialWait": {
+          "type": "number"
+        },
+        "walk": {
+          "type": "number"
+        },
+        "walkExcess": {
+          "type": "number"
+        },
+        "transferPenaltyMin": {
+          "type": "number"
+        },
+        "valueOfTimeRpPerMin": {
+          "type": "number",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "profiles": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "label"
+        ],
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "wait": {
+            "type": "number"
+          },
+          "walk": {
+            "type": "number"
+          },
+          "transferPenaltyMin": {
+            "type": "number"
+          },
+          "valueOfTimeRpPerMin": {
+            "type": "number",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "maxVehicles": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 6
+    },
+    "closingSoonMin": {
+      "type": "number"
+    },
+    "maxEarlyWaitMin": {
+      "type": "number"
+    },
+    "preferredNetworkPriorityFactor": {
+      "type": "number"
+    },
+    "train": {
+      "type": "object",
+      "properties": {
+        "roadBufferFraction": {
+          "type": "number"
+        },
+        "tightConnectionMin": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "durationRange": {
+      "type": "object",
+      "properties": {
+        "rideHighFactor": {
+          "type": "number",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "speedsKmh": {
+      "type": "object",
+      "required": [
+        "default"
+      ],
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 1
+      }
+    },
+    "noVirtualStops": {
+      "type": "object",
+      "properties": {
+        "highway": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "bridge": {
+          "type": "boolean"
+        },
+        "tunnel": {
+          "type": "boolean"
+        },
+        "junction": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

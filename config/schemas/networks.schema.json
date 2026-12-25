@@ -1,0 +1,299 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Linraya networks.json",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "modeDefaults",
+    "networks",
+    "routes"
+  ],
+  "$defs": {
+    "virtualStops": {
+      "type": "object",
+      "required": [
+        "enabled"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "spacingM": {
+          "type": "number",
+          "minimum": 50,
+          "maximum": 2000
+        }
+      },
+      "additionalProperties": false
+    },
+    "quality": {
+      "type": "object",
+      "description": "Service quality per element (config/quality.json; meanings in docs/quality-standard.md): points, or km for elements rated as minRideKm (leg-length). Merged per element: route > network > modeDefaults.",
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0
+      }
+    }
+  },
+  "properties": {
+    "schemaVersion": {
+      "type": "integer"
+    },
+    "generatedFrom": {
+      "type": "object"
+    },
+    "modeDefaults": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "headwayMin": {
+            "type": "number",
+            "minimum": 1
+          },
+          "firstDeparture": {
+            "type": "string",
+            "pattern": "^([01]?\\d|2[0-9]):[0-5]\\d$"
+          },
+          "lastDeparture": {
+            "type": "string",
+            "pattern": "^([01]?\\d|2[0-9]):[0-5]\\d$"
+          },
+          "durationFactor": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 3
+          },
+          "stopDwellSec": {
+            "type": "number",
+            "minimum": 0
+          },
+          "terminalDwellMin": {
+            "type": "number",
+            "minimum": 0
+          },
+          "virtualStops": {
+            "$ref": "#/$defs/virtualStops"
+          },
+          "schedule": {
+            "enum": [
+              "timetable",
+              "frequency"
+            ]
+          },
+          "quality": {
+            "$ref": "#/$defs/quality"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "networks": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "name",
+          "mode",
+          "fareProduct"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "mode": {
+            "enum": [
+              "angkot",
+              "minibus",
+              "bus",
+              "shuttle",
+              "train"
+            ]
+          },
+          "fareProduct": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "colours": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            },
+            "minItems": 1
+          },
+          "headwayMin": {
+            "type": "number",
+            "minimum": 1
+          },
+          "firstDeparture": {
+            "type": "string",
+            "pattern": "^([01]?\\d|2[0-9]):[0-5]\\d$"
+          },
+          "lastDeparture": {
+            "type": "string",
+            "pattern": "^([01]?\\d|2[0-9]):[0-5]\\d$"
+          },
+          "durationFactor": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 3
+          },
+          "stopDwellSec": {
+            "type": "number",
+            "minimum": 0
+          },
+          "terminalDwellMin": {
+            "type": "number",
+            "minimum": 0
+          },
+          "priority": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 3
+          },
+          "virtualStops": {
+            "$ref": "#/$defs/virtualStops"
+          },
+          "agencyId": {
+            "type": "string"
+          },
+          "agencyUrl": {
+            "type": "string"
+          },
+          "quality": {
+            "$ref": "#/$defs/quality"
+          },
+          "shortName": {
+            "type": "string",
+            "description": "Short name shown in the app instead of the mode name, e.g. MJT."
+          },
+          "timetableLines": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Train networks: timetable lines (train-timetable.csv line column) that belong to this network. Lines not listed go to the first train network."
+          },
+          "boardMarginMin": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Road routes with a timetable: minutes before the estimated passing time the rider should be at the stop."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "routes": {
+      "type": "object",
+      "patternProperties": {
+        "^\\d+$": {
+          "type": "object",
+          "required": [
+            "network",
+            "name"
+          ],
+          "properties": {
+            "network": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "ref": {
+              "type": "string"
+            },
+            "colours": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^#[0-9A-Fa-f]{6}$"
+              },
+              "minItems": 1
+            },
+            "routeGroup": {
+              "type": "string"
+            },
+            "continuesAs": {
+              "type": "string",
+              "pattern": "^\\d+$"
+            },
+            "reason": {
+              "type": "string"
+            },
+            "headwayMin": {
+              "type": "number",
+              "minimum": 1
+            },
+            "firstDeparture": {
+              "type": "string",
+              "pattern": "^([01]?\\d|2[0-9]):[0-5]\\d$"
+            },
+            "lastDeparture": {
+              "type": "string",
+              "pattern": "^([01]?\\d|2[0-9]):[0-5]\\d$"
+            },
+            "durationFactor": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 3
+            },
+            "stopDwellSec": {
+              "type": "number",
+              "minimum": 0
+            },
+            "terminalDwellMin": {
+              "type": "number",
+              "minimum": 0
+            },
+            "priority": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 3
+            },
+            "virtualStops": {
+              "$ref": "#/$defs/virtualStops"
+            },
+            "fareProduct": {
+              "type": "string"
+            },
+            "quality": {
+              "$ref": "#/$defs/quality"
+            },
+            "boardMarginMin": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Road routes with a timetable: minutes before the estimated passing time the rider should be at the stop."
+            },
+            "timetable": {
+              "type": "object",
+              "description": "Road route run to a departure timetable (terminal departures only; times at later stops = departure + estimated ride time). Rows of file where corridor and from match.",
+              "required": [
+                "file",
+                "corridor",
+                "from"
+              ],
+              "properties": {
+                "file": {
+                  "type": "string"
+                },
+                "corridor": {
+                  "type": "string"
+                },
+                "from": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "note": "Search weights, walking limits and ride speeds. Every value here is a PROPOSED PLACEHOLDER from the spec or chosen for the first build; TfB decides the real values.",
+  "placeholder": true,
+  "walking": {
+    "speedKmh": 4.5,
+    "detourFactor": 1.3,
+    "access": {
+      "softM": 600,
+      "hardM": 1000
+    },
+    "transfer": {
+      "softM": 300,
+      "hardM": 500
+    },
+    "station": {
+      "softM": 800,
+      "hardM": 1500
+    },
+    "walkOnlyMaxM": 1500,
+    "toleranceFactors": {
+      "sedikit": 0.7,
+      "normal": 1,
+      "banyak": 1.5
+    }
+  },
+  "weights": {
+    "wait": 1.5,
+    "initialWait": 0.5,
+    "walk": 2,
+    "walkExcess": 2,
+    "transferPenaltyMin": 10,
+    "valueOfTimeRpPerMin": 200
+  },
+  "profiles": {
+    "seimbang": {
+      "label": "Seimbang"
+    },
+    "sedikit-ganti": {
+      "label": "Paling sedikit ganti",
+      "transferPenaltyMin": 30
+    },
+    "sedikit-jalan": {
+      "label": "Paling sedikit jalan",
+      "walk": 8
+    },
+    "murah": {
+      "label": "Paling murah",
+      "valueOfTimeRpPerMin": 20
+    }
+  },
+  "maxVehicles": 4,
+  "closingSoonMin": 30,
+  "maxEarlyWaitMin": 60,
+  "preferredNetworkPriorityFactor": 0.8,
+  "train": {
+    "roadBufferFraction": 0.2,
+    "tightConnectionMin": 5
+  },
+  "durationRange": {
+    "rideHighFactor": 1.2
+  },
+  "speedsKmh": {
+    "motorway": 70,
+    "motorway_link": 40,
+    "trunk": 40,
+    "trunk_link": 30,
+    "primary": 30,
+    "primary_link": 25,
+    "secondary": 25,
+    "secondary_link": 20,
+    "tertiary": 22,
+    "tertiary_link": 18,
+    "unclassified": 18,
+    "residential": 15,
+    "living_street": 10,
+    "service": 10,
+    "busway": 35,
+    "rail": 60,
+    "default": 18
+  },
+  "noVirtualStops": {
+    "highway": [
+      "motorway",
+      "motorway_link"
+    ],
+    "bridge": true,
+    "tunnel": true,
+    "junction": [
+      "roundabout"
+    ]
+  }
+}

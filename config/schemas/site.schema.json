@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Linraya site.json",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "integer"
+    },
+    "note": {
+      "type": "string"
+    },
+    "reportFormUrl": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reportFormNote": {
+      "type": "string"
+    },
+    "photonUrl": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "bbox": {
+      "type": "object"
+    },
+    "startView": {
+      "type": "object",
+      "required": [
+        "lat",
+        "lon",
+        "zoom"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

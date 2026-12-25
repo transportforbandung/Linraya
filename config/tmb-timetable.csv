@@ -1,0 +1,194 @@
+# Trans Metro Bandung departure timetable, from "TIME TABLE TMB.pdf" (7 pages: Koridor 1-5, Feeder 1-2), supplied by Naufal 14 Dec 2026. Undated in the source.
+# One row per departure from the origin terminal, in the source's order. Source spells Koridor 2's terminal "CIBEREUM": written here as Cibeureum.
+# Not used by the pipeline yet: road modes are schedule-free (CLAUDE.md); whether TMB becomes timetabled is TfB's decision.
+corridor,from,to,bus,departure
+K1,Cibiru,Cibeureum,1,05:10
+K1,Cibiru,Cibeureum,2,05:25
+K1,Cibiru,Cibeureum,3,05:40
+K1,Cibiru,Cibeureum,4,05:55
+K1,Cibiru,Cibeureum,5,06:10
+K1,Cibiru,Cibeureum,6,06:35
+K1,Cibiru,Cibeureum,7,07:05
+K1,Cibeureum,Cibiru,1,06:00
+K1,Cibeureum,Cibiru,2,06:30
+K1,Cibeureum,Cibiru,3,07:00
+K1,Cibeureum,Cibiru,4,07:30
+K1,Cibeureum,Cibiru,5,08:00
+K1,Cibeureum,Cibiru,6,08:30
+K1,Cibeureum,Cibiru,7,09:00
+K1,Cibiru,Cibeureum,1,08:00
+K1,Cibiru,Cibeureum,2,08:30
+K1,Cibiru,Cibeureum,3,09:00
+K1,Cibiru,Cibeureum,4,09:30
+K1,Cibiru,Cibeureum,5,10:00
+K1,Cibiru,Cibeureum,6,10:30
+K1,Cibiru,Cibeureum,7,11:00
+K1,Cibeureum,Cibiru,1,10:00
+K1,Cibeureum,Cibiru,2,10:30
+K1,Cibeureum,Cibiru,3,11:00
+K1,Cibeureum,Cibiru,4,11:30
+K1,Cibeureum,Cibiru,5,12:00
+K1,Cibeureum,Cibiru,6,12:30
+K1,Cibeureum,Cibiru,7,13:00
+K1,Cibiru,Cibeureum,1,11:30
+K1,Cibiru,Cibeureum,2,12:00
+K1,Cibiru,Cibeureum,3,12:30
+K1,Cibiru,Cibeureum,4,13:00
+K1,Cibiru,Cibeureum,5,13:30
+K1,Cibiru,Cibeureum,6,14:00
+K1,Cibiru,Cibeureum,7,14:30
+K1,Cibeureum,Cibiru,1,13:30
+K1,Cibeureum,Cibiru,2,14:00
+K1,Cibeureum,Cibiru,3,14:30
+K1,Cibeureum,Cibiru,4,15:00
+K1,Cibeureum,Cibiru,5,15:30
+K1,Cibeureum,Cibiru,6,16:00
+K1,Cibeureum,Cibiru,7,16:30
+K1,Cibiru,Cibeureum,1,15:00
+K1,Cibiru,Cibeureum,2,15:30
+K1,Cibeureum,Cibiru,1,17:00
+K1,Cibeureum,Cibiru,2,17:30
+K2,Cicaheum,Cibeureum,1,05:30
+K2,Cicaheum,Cibeureum,2,05:55
+K2,Cicaheum,Cibeureum,3,06:20
+K2,Cicaheum,Cibeureum,4,06:45
+K2,Cicaheum,Cibeureum,5,07:10
+K2,Cicaheum,Cibeureum,6,07:35
+K2,Cicaheum,Cibeureum,7,08:00
+K2,Cicaheum,Cibeureum,8,08:25
+K2,Cibeureum,Cicaheum,1,05:30
+K2,Cibeureum,Cicaheum,2,05:55
+K2,Cibeureum,Cicaheum,3,06:20
+K2,Cibeureum,Cicaheum,4,06:45
+K2,Cibeureum,Cicaheum,5,07:10
+K2,Cibeureum,Cicaheum,6,07:35
+K2,Cibeureum,Cicaheum,7,08:00
+K2,Cibeureum,Cicaheum,8,08:25
+K2,Cicaheum,Cibeureum,1,08:50
+K2,Cicaheum,Cibeureum,2,09:15
+K2,Cicaheum,Cibeureum,3,09:40
+K2,Cicaheum,Cibeureum,4,10:05
+K2,Cicaheum,Cibeureum,5,10:30
+K2,Cicaheum,Cibeureum,6,10:55
+K2,Cicaheum,Cibeureum,7,11:20
+K2,Cicaheum,Cibeureum,8,11:45
+K2,Cibeureum,Cicaheum,1,08:50
+K2,Cibeureum,Cicaheum,2,09:15
+K2,Cibeureum,Cicaheum,3,09:40
+K2,Cibeureum,Cicaheum,4,10:05
+K2,Cibeureum,Cicaheum,5,10:30
+K2,Cibeureum,Cicaheum,6,10:55
+K2,Cibeureum,Cicaheum,7,11:20
+K2,Cibeureum,Cicaheum,8,11:45
+K2,Cicaheum,Cibeureum,1,12:10
+K2,Cicaheum,Cibeureum,2,12:35
+K2,Cicaheum,Cibeureum,3,13:00
+K2,Cicaheum,Cibeureum,4,13:25
+K2,Cicaheum,Cibeureum,5,13:50
+K2,Cicaheum,Cibeureum,6,14:15
+K2,Cicaheum,Cibeureum,7,14:40
+K2,Cicaheum,Cibeureum,8,15:05
+K2,Cibeureum,Cicaheum,1,12:10
+K2,Cibeureum,Cicaheum,2,12:35
+K2,Cibeureum,Cicaheum,3,13:00
+K2,Cibeureum,Cicaheum,4,13:25
+K2,Cibeureum,Cicaheum,5,13:50
+K2,Cibeureum,Cicaheum,6,14:15
+K2,Cibeureum,Cicaheum,7,14:40
+K2,Cibeureum,Cicaheum,8,15:05
+K2,Cicaheum,Cibeureum,1,15:30
+K2,Cicaheum,Cibeureum,2,15:55
+K2,Cicaheum,Cibeureum,3,16:20
+K2,Cicaheum,Cibeureum,4,16:45
+K2,Cicaheum,Cibeureum,5,17:10
+K2,Cicaheum,Cibeureum,6,17:35
+K2,Cicaheum,Cibeureum,7,18:00
+K2,Cicaheum,Cibeureum,8,18:25
+K2,Cibeureum,Cicaheum,1,15:30
+K2,Cibeureum,Cicaheum,2,15:55
+K2,Cibeureum,Cicaheum,3,16:20
+K2,Cibeureum,Cicaheum,4,16:45
+K2,Cibeureum,Cicaheum,5,17:10
+K2,Cibeureum,Cicaheum,6,17:35
+K2,Cibeureum,Cicaheum,7,18:00
+K2,Cibeureum,Cicaheum,8,18:25
+K3,Cicaheum,Sarijadi,1,06:00
+K3,Cicaheum,Sarijadi,2,07:00
+K3,Sarijadi,Cicaheum,1,07:00
+K3,Sarijadi,Cicaheum,2,08:00
+K3,Cicaheum,Sarijadi,1,08:00
+K3,Cicaheum,Sarijadi,2,09:00
+K3,Sarijadi,Cicaheum,1,09:00
+K3,Sarijadi,Cicaheum,2,10:30
+K3,Cicaheum,Sarijadi,1,10:30
+K3,Cicaheum,Sarijadi,2,12:00
+K3,Sarijadi,Cicaheum,1,12:00
+K3,Sarijadi,Cicaheum,2,13:30
+K3,Cicaheum,Sarijadi,1,13:30
+K3,Cicaheum,Sarijadi,2,15:00
+K3,Sarijadi,Cicaheum,1,15:00
+K3,Sarijadi,Cicaheum,2,16:00
+K4,Simpang Antapani,Leuwipanjang,1,06:00
+K4,Simpang Antapani,Leuwipanjang,2,07:00
+K4,Leuwipanjang,Simpang Antapani,1,07:00
+K4,Leuwipanjang,Simpang Antapani,2,08:00
+K4,Simpang Antapani,Leuwipanjang,1,08:00
+K4,Simpang Antapani,Leuwipanjang,2,09:00
+K4,Leuwipanjang,Simpang Antapani,1,09:00
+K4,Leuwipanjang,Simpang Antapani,2,10:30
+K4,Simpang Antapani,Leuwipanjang,1,10:30
+K4,Simpang Antapani,Leuwipanjang,2,12:00
+K4,Leuwipanjang,Simpang Antapani,1,12:00
+K4,Leuwipanjang,Simpang Antapani,2,13:30
+K4,Simpang Antapani,Leuwipanjang,1,13:30
+K4,Simpang Antapani,Leuwipanjang,2,15:00
+K4,Leuwipanjang,Simpang Antapani,1,15:00
+K4,Leuwipanjang,Simpang Antapani,2,16:30
+K5,Terminal Antapani,Stasiun Hall,1,06:00
+K5,Terminal Antapani,Stasiun Hall,2,07:00
+K5,Stasiun Hall,Terminal Antapani,1,06:30
+K5,Stasiun Hall,Terminal Antapani,2,07:30
+K5,Terminal Antapani,Stasiun Hall,1,08:00
+K5,Terminal Antapani,Stasiun Hall,2,09:00
+K5,Stasiun Hall,Terminal Antapani,1,08:30
+K5,Stasiun Hall,Terminal Antapani,2,09:30
+K5,Terminal Antapani,Stasiun Hall,1,10:30
+K5,Terminal Antapani,Stasiun Hall,2,12:00
+K5,Stasiun Hall,Terminal Antapani,1,11:00
+K5,Stasiun Hall,Terminal Antapani,2,12:30
+K5,Terminal Antapani,Stasiun Hall,1,13:30
+K5,Terminal Antapani,Stasiun Hall,2,15:00
+K5,Stasiun Hall,Terminal Antapani,1,14:00
+K5,Stasiun Hall,Terminal Antapani,2,15:00
+F1,Stasiun Hall,Gunung Batu,1,06:00
+F1,Stasiun Hall,Gunung Batu,2,07:00
+F1,Gunung Batu,Stasiun Hall,1,06:00
+F1,Gunung Batu,Stasiun Hall,2,07:00
+F1,Stasiun Hall,Gunung Batu,1,08:00
+F1,Stasiun Hall,Gunung Batu,2,09:00
+F1,Gunung Batu,Stasiun Hall,1,08:00
+F1,Gunung Batu,Stasiun Hall,2,09:00
+F1,Stasiun Hall,Gunung Batu,1,10:30
+F1,Stasiun Hall,Gunung Batu,2,12:00
+F1,Gunung Batu,Stasiun Hall,1,10:30
+F1,Gunung Batu,Stasiun Hall,2,12:00
+F1,Stasiun Hall,Gunung Batu,1,13:30
+F1,Stasiun Hall,Gunung Batu,2,15:00
+F1,Gunung Batu,Stasiun Hall,1,13:30
+F1,Gunung Batu,Stasiun Hall,2,15:30
+F2,Summarecon Mall,Cibeureum,1,06:30
+F2,Summarecon Mall,Cibeureum,2,07:30
+F2,Cibeureum,Summarecon Mall,1,06:30
+F2,Cibeureum,Summarecon Mall,2,07:30
+F2,Summarecon Mall,Cibeureum,1,08:30
+F2,Summarecon Mall,Cibeureum,2,09:30
+F2,Cibeureum,Summarecon Mall,1,08:30
+F2,Cibeureum,Summarecon Mall,2,09:30
+F2,Summarecon Mall,Cibeureum,1,10:30
+F2,Summarecon Mall,Cibeureum,2,12:00
+F2,Cibeureum,Summarecon Mall,1,10:30
+F2,Cibeureum,Summarecon Mall,2,12:00
+F2,Summarecon Mall,Cibeureum,1,13:30
+F2,Summarecon Mall,Cibeureum,2,15:00
+F2,Cibeureum,Summarecon Mall,1,13:30
+F2,Cibeureum,Summarecon Mall,2,15:00

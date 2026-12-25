@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Linraya · Navigasi Transportasi Umum Bandung</title>
+  <meta name="description" content="Bepergian di Bandung? Gunakan Linraya untuk mengetahui rute angkot, bus, dan kereta menuju berbagai tempat di Cekungan Bandung. Gratis, dari Transport for Bandung.">
+  <meta name="author" content="Transport for Bandung">
+  <meta name="theme-color" content="#00A64F">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/linraya-l.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="preload" href="vendor/fonts/urbanist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="vendor/maplibre-gl.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="navbar">
+      <a class="brand" href="./" aria-label="Linraya by Transport for Bandung, beranda">
+        <img src="icons/linraya-by-tfb.svg" alt="Linraya by TfB" width="150" height="52">
+      </a>
+      <nav class="nav-links" id="nav-links">
+        <ul>
+          <li><a href="#tentang" id="btn-about" class="bold">Tentang Linraya</a></li>
+          <li><a href="#pengaturan" id="btn-settings" class="bold">Pengaturan</a></li>
+          <li><a href="https://transportforbandung.org" class="button" target="_blank" rel="noopener">Transport for Bandung</a></li>
+        </ul>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Menu navigasi" aria-expanded="false" aria-controls="nav-links">
+        <span class="hamburger-box"><span class="hamburger-inner"></span></span>
+      </button>
+    </header>
+
+    <div class="main-content">
+      <aside class="sidebar" id="sidebar" aria-live="polite">
+        <div id="view-search">
+          <form class="search-form" id="od-form" autocomplete="off">
+            <div class="form-group">
+              <div class="label-row">
+                <label for="in-from">Asal</label>
+                <button type="button" class="link-btn" id="btn-gps">Pakai lokasi saya</button>
+              </div>
+              <div class="search-container">
+                <input id="in-from" class="search-input" type="search" placeholder="Cari lokasi asal" enterkeyhint="search">
+              </div>
+            </div>
+            <button type="button" class="swap" id="btn-swap" title="Tukar asal dan tujuan" aria-label="Tukar asal dan tujuan">⇅</button>
+            <div class="form-group">
+              <label for="in-to">Tujuan</label>
+              <div class="search-container">
+                <input id="in-to" class="search-input" type="search" placeholder="Cari lokasi tujuan" enterkeyhint="search">
+              </div>
+            </div>
+            <ul class="suggestions-list" id="suggest" role="listbox" hidden></ul>
+            <div class="form-group">
+              <label for="sel-when">Waktu keberangkatan</label>
+              <div class="when">
+                <select id="sel-when">
+                  <option value="now">Sekarang</option>
+                  <option value="at">Pilih waktu…</option>
+                </select>
+                <input id="in-date" type="date" hidden aria-label="Tanggal">
+                <input id="in-time" type="time" hidden aria-label="Jam">
+              </div>
+            </div>
+            <button type="submit" class="search-button" id="btn-go">Cari Rute</button>
+          </form>
+          <div id="status" class="status" role="status">Memuat aplikasi…</div>
+          <h2>Pilihan Rute</h2>
+          <div class="routes-container" id="results">
+            <div class="placeholder-message">Pilih lokasi asal dan tujuan. Cari tempat di kolom pencarian atau klik peta, lalu klik "Cari Rute" untuk melihat pilihan transportasi umum yang tersedia.</div>
+          </div>
+        </div>
+
+        <div id="view-settings" hidden>
+          <button class="back" data-close>← Kembali</button>
+          <h2>Pengaturan</h2>
+          <label class="row">Jarak jalan kaki
+            <select id="set-walking">
+              <option value="sedikit">Sedikit</option>
+              <option value="normal">Normal</option>
+              <option value="banyak">Banyak</option>
+            </select>
+          </label>
+          <label class="row">Jenis penumpang <select id="set-class"></select></label>
+          <label class="row">Cara bayar <select id="set-method"></select></label>
+          <h3>Hindari jaringan</h3>
+          <div id="set-avoid" class="checks"></div>
+          <h3>Utamakan jaringan</h3>
+          <div id="set-prefer" class="checks"></div>
+          <p class="small">Pengaturan disimpan di perangkat ini saja.</p>
+        </div>
+
+        <div id="view-about" hidden>
+          <button class="back" data-close>← Kembali</button>
+          <div id="about"></div>
+        </div>
+      </aside>
+
+      <div class="map-container">
+        <div id="map" aria-label="Peta"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,730 @@
+{
+  "schemaVersion": 1,
+  "note": "Train stations for Linraya. entrances: one per door; use = entry (boarding only), exit (leaving only) or both (default); toPlatformMin = door to platform incl. gates and stairs. Where fare gates are apart from the street doors: list gates (id, name, use, lat, lon, toPlatformMin = gate to platform) and give each entrance gates: [{id, min?}] instead of toPlatformMin (min = walk to that gate, else from the distance). Entrances still listed in a station's placeholder are the OSM stop position. minBeforeDepartureMin is a PLACEHOLDER.",
+  "stations": {
+    "cipatat": {
+      "name": "Stasiun Cipatat",
+      "gapekaCode": "CPT",
+      "minBeforeDepartureMin": 5,
+      "entrances": [],
+      "placeholder": [
+        "minBeforeDepartureMin",
+        "entrances"
+      ]
+    },
+    "cipeuyeum": {
+      "name": "Stasiun Cipeuyeum",
+      "gapekaCode": "CPY",
+      "minBeforeDepartureMin": 5,
+      "entrances": [],
+      "placeholder": [
+        "minBeforeDepartureMin",
+        "entrances"
+      ]
+    },
+    "ciranjang": {
+      "name": "Stasiun Ciranjang",
+      "gapekaCode": "CRJ",
+      "minBeforeDepartureMin": 5,
+      "entrances": [],
+      "placeholder": [
+        "minBeforeDepartureMin",
+        "entrances"
+      ]
+    },
+    "cianjur": {
+      "name": "Stasiun Cianjur",
+      "gapekaCode": "CJ",
+      "minBeforeDepartureMin": 5,
+      "entrances": [],
+      "placeholder": [
+        "minBeforeDepartureMin",
+        "entrances"
+      ]
+    },
+    "cibeber": {
+      "name": "Stasiun Cibeber",
+      "gapekaCode": "CBB",
+      "minBeforeDepartureMin": 5,
+      "entrances": [],
+      "placeholder": [
+        "minBeforeDepartureMin",
+        "entrances"
+      ]
+    },
+    "lampegan": {
+      "name": "Stasiun Lampegan",
+      "gapekaCode": "LP",
+      "minBeforeDepartureMin": 5,
+      "entrances": [],
+      "placeholder": [
+        "minBeforeDepartureMin",
+        "entrances"
+      ]
+    },
+    "cireungas": {
+      "name": "Stasiun Cireungas",
+      "gapekaCode": "CRG",
+      "minBeforeDepartureMin": 5,
+      "entrances": [],
+      "placeholder": [
+        "minBeforeDepartureMin",
+        "entrances"
+      ]
+    },
+    "gandasoli": {
+      "name": "Stasiun Gandasoli",
+      "gapekaCode": "GDS",
+      "minBeforeDepartureMin": 5,
+      "entrances": [],
+      "placeholder": [
+        "minBeforeDepartureMin",
+        "entrances"
+      ]
+    },
+    "sukabumi": {
+      "name": "Stasiun Sukabumi",
+      "gapekaCode": "SI",
+      "minBeforeDepartureMin": 5,
+      "entrances": [],
+      "placeholder": [
+        "minBeforeDepartureMin",
+        "entrances"
+      ]
+    },
+    "purwakarta": {
+      "name": "Stasiun Purwakarta",
+      "gapekaCode": "PWK",
+      "osmStopNode": 12063631330,
+      "minBeforeDepartureMin": 5,
+      "entrances": [
+        {
+          "id": "utama",
+          "name": "Pintu utama",
+          "lat": -6.554094,
+          "lon": 107.4472627,
+          "toPlatformMin": 2
+        }
+      ],
+      "placeholder": [
+        "minBeforeDepartureMin",
+        "entrances"
+      ]
+    },
+    "ciganea": {
+      "name": "Stasiun Ciganea",
+      "gapekaCode": "CA",
+      "osmStopNode": 10698966828,
+      "minBeforeDepartureMin": 5,
+      "entrances": [
+        {
+          "id": "utama",
+          "name": "Pintu utama",
+          "lat": -6.5729066,
+          "lon": 107.4301684,
+          "toPlatformMin": 2
+        }
+      ],
+      "placeholder": [
+        "minBeforeDepartureMin",
+        "entrances"
+      ]
+    },
+    "sukatani": {
+      "name": "Stasiun Sukatani",
+      "gapekaCode": "SUT",
+      "osmStopNode": 10694595400,
+      "minBeforeDepartureMin": 5,
+      "entrances": [
+        {
+          "id": "utama",
+          "name": "Pintu utama",
+          "lat": -6.6111493,
+          "lon": 107.4083066,
+          "toPlatformMin": 2
+        }
+      ],
+      "placeholder": [
+        "minBeforeDepartureMin",
+        "entrances"
+      ]
+    },
+    "plered": {
+      "name": "Stasiun Plered",
+      "gapekaCode": "PLD",
+      "osmStopNode": 10314211391,
+      "minBeforeDepartureMin": 5,
+      "entrances": [
+        {
+          "id": "utama",
+          "name": "Pintu utama",
+          "lat": -6.6416629,
+          "lon": 107.3912749,
+          "toPlatformMin": 2
+        }
+      ],
+      "placeholder": [
+        "minBeforeDepartureMin",
+        "entrances"
+      ]
+    },
+    "cikadongdong": {
+      "name": "Stasiun Cikadongdong",
+      "gapekaCode": "CD",
+      "osmStopNode": 10314211392,
+      "minBeforeDepartureMin": 5,
+      "entrances": [
+        {
+          "id": "utama",
+          "name": "Pintu utama",
+          "lat": -6.7158094,
+          "lon": 107.391214,
+          "toPlatformMin": 2
+        }
+      ],
+      "placeholder": [
+        "minBeforeDepartureMin",
+        "entrances"
+      ]
+    },
+    "rendeh": {
+      "name": "Stasiun Rendeh",
+      "gapekaCode": "RH",
+      "osmStopNode": 3448590009,
+      "minBeforeDepartureMin": 5,
+      "entrances": [
+        {
+          "id": "utama",
+          "name": "Pintu utama",
+          "lat": -6.7364801,
+          "lon": 107.3992482,
+          "toPlatformMin": 2
+        }
+      ],
+      "placeholder": [
+        "minBeforeDepartureMin",
+        "entrances"
+      ]
+    },
+    "maswati": {
+      "name": "Stasiun Maswati",
+      "gapekaCode": "MSI",
+      "osmStopNode": 10694595345,
+      "minBeforeDepartureMin": 5,
+      "entrances": [
+        {
+          "id": "utama",
+          "name": "Pintu utama",
+          "lat": -6.7608404,
+          "lon": 107.4093565,
+          "toPlatformMin": 2
+        }
+      ],
+      "placeholder": [
+        "minBeforeDepartureMin",
+        "entrances"
+      ]
+    },
+    "sasaksaat": {
+      "name": "Stasiun Sasaksaat",
+      "gapekaCode": "SKT",
+      "osmStopNode": 10694595317,
+      "minBeforeDepartureMin": 5,
+      "entrances": [
+        {
+          "id": "utama",
+          "name": "Pintu utama",
+          "lat": -6.7804779,
+          "lon": 107.4321142,
+          "toPlatformMin": 2
+        }
+      ],
+      "placeholder": [
+        "minBeforeDepartureMin",
+        "entrances"
+      ]
+    },
+    "cilame": {
+      "name": "Stasiun Cilame",
+      "gapekaCode": "CLE",
+      "osmStopNode": 11432455981,
+      "minBeforeDepartureMin": 5,
+      "entrances": [
+        {
+          "id": "utama",
+          "name": "Pintu utama",
+          "lat": -6.8036299,
+          "lon": 107.4645233,
+          "toPlatformMin": 2
+        }
+      ],
+      "placeholder": [
+        "minBeforeDepartureMin",
+        "entrances"
+      ]
+    },
+    "padalarang": {
+      "name": "Stasiun Padalarang",
+      "gapekaCode": "PDL",
+      "osmStopNode": 10314211366,
+      "minBeforeDepartureMin": 5,
+      "entrances": [
+        {
+          "id": "utama",
+          "name": "Pintu utama",
+          "lat": -6.8435633,
+          "lon": 107.4980668,
+          "toPlatformMin": 2
+        }
+      ],
+      "placeholder": [
+        "minBeforeDepartureMin",
+        "entrances"
+      ]
+    },
+    "gadobangkong": {
+      "name": "Stasiun Gadobangkong",
+      "gapekaCode": "GK",
+      "osmStopNode": 7835804492,
+      "minBeforeDepartureMin": 5,
+      "entrances": [
+        {
+          "id": "utama",
+          "name": "Pintu utama",
+          "lat": -6.8652868,
+          "lon": 107.5154533,
+          "toPlatformMin": 2
+        }
+      ],
+      "placeholder": [
+        "minBeforeDepartureMin",
+        "entrances"
+      ]
+    },
+    "cimahi": {
+      "name": "Stasiun Cimahi",
+      "gapekaCode": "CMI",
+      "osmStopNode": 3370786092,
+      "minBeforeDepartureMin": 5,
+      "entrances": [
+        {
+          "id": "utama",
+          "name": "Pintu utama",
+          "lat": -6.8865292,
+          "lon": 107.5366917,
+          "toPlatformMin": 2
+        }
+      ],
+      "placeholder": [
+        "minBeforeDepartureMin",
+        "entrances"
+      ]
+    },
+    "cimindi": {
+      "name": "Stasiun Cimindi",
+      "gapekaCode": "CMD",
+      "osmStopNode": 3370786794,
+      "minBeforeDepartureMin": 5,
+      "entrances": [
+        {
+          "id": "keberangkatan",
+          "name": "Pintu keberangkatan",
+          "use": "entry",
+          "lat": -6.8961893,
+          "lon": 107.5610430,
+          "toPlatformMin": 2
+        },
+        {
+          "id": "kedatangan",
+          "name": "Pintu kedatangan",
+          "use": "exit",
+          "lat": -6.8961893,
+          "lon": 107.5610430,
+          "toPlatformMin": 2
+        }
+      ],
+      "placeholder": [
+        "minBeforeDepartureMin"
+      ]
+    },
+    "ciroyom": {
+      "name": "Stasiun Ciroyom",
+      "gapekaCode": "CIR",
+      "osmStopNode": 3370786798,
+      "minBeforeDepartureMin": 5,
+      "entrances": [
+        {
+          "id": "keberangkatan",
+          "name": "Pintu keberangkatan",
+          "use": "entry",
+          "lat": -6.9141338,
+          "lon": 107.5902829,
+          "toPlatformMin": 2
+        },
+        {
+          "id": "kedatangan",
+          "name": "Pintu kedatangan",
+          "use": "exit",
+          "lat": -6.9141296,
+          "lon": 107.5901298,
+          "toPlatformMin": 2
+        }
+      ],
+      "placeholder": [
+        "minBeforeDepartureMin"
+      ]
+    },
+    "bandung": {
+      "name": "Stasiun Bandung",
+      "gapekaCode": "BD",
+      "osmStopNode": 10312881283,
+      "minBeforeDepartureMin": 5,
+      "entrances": [
+        {
+          "id": "selatan",
+          "name": "Pintu selatan",
+          "use": "entry",
+          "lat": -6.9147281,
+          "lon": 107.6024541,
+          "toPlatformMin": 2
+        },
+        {
+          "id": "commuter",
+          "name": "Pintu KAI Commuter",
+          "use": "entry",
+          "lat": -6.9146933,
+          "lon": 107.6019279,
+          "toPlatformMin": 2
+        },
+        {
+          "id": "keluar",
+          "name": "Pintu keluar selatan",
+          "use": "exit",
+          "lat": -6.9146738,
+          "lon": 107.6031842,
+          "toPlatformMin": 2
+        }
+      ],
+      "placeholder": [
+        "minBeforeDepartureMin"
+      ]
+    },
+    "cikudapateuh": {
+      "name": "Stasiun Cikudapateuh",
+      "gapekaCode": "CTH",
+      "osmStopNode": 1228645053,
+      "minBeforeDepartureMin": 5,
+      "entrances": [
+        {
+          "id": "utama",
+          "name": "Pintu masuk",
+          "use": "both",
+          "lat": -6.9188690,
+          "lon": 107.6258232,
+          "toPlatformMin": 2
+        }
+      ],
+      "placeholder": [
+        "minBeforeDepartureMin"
+      ]
+    },
+    "kiaracondong": {
+      "name": "Stasiun Kiaracondong",
+      "gapekaCode": "KAC",
+      "osmStopNode": 11549081619,
+      "minBeforeDepartureMin": 5,
+      "entrances": [
+        {
+          "id": "selatan",
+          "name": "Pintu selatan",
+          "use": "entry",
+          "lat": -6.9253873,
+          "lon": 107.6468092,
+          "toPlatformMin": 2
+        },
+        {
+          "id": "keluar",
+          "name": "Pintu keluar selatan",
+          "use": "exit",
+          "lat": -6.9249379,
+          "lon": 107.6457566,
+          "toPlatformMin": 2
+        }
+      ],
+      "placeholder": [
+        "minBeforeDepartureMin"
+      ]
+    },
+    "gedebage": {
+      "name": "Stasiun Gedebage",
+      "gapekaCode": "GDB",
+      "osmStopNode": 11549081662,
+      "minBeforeDepartureMin": 5,
+      "entrances": [
+        {
+          "id": "utama",
+          "name": "Pintu keberangkatan",
+          "use": "entry",
+          "lat": -6.9411475,
+          "lon": 107.6901990,
+          "toPlatformMin": 2
+        },
+        {
+          "id": "keluar",
+          "name": "Pintu kedatangan",
+          "use": "exit",
+          "lat": -6.9411690,
+          "lon": 107.6904464,
+          "toPlatformMin": 2
+        }
+      ],
+      "placeholder": [
+        "minBeforeDepartureMin"
+      ]
+    },
+    "cimekar": {
+      "name": "Stasiun Cimekar",
+      "gapekaCode": "CMK",
+      "osmStopNode": 10694286157,
+      "minBeforeDepartureMin": 5,
+      "entrances": [
+        {
+          "id": "utama",
+          "name": "Pintu utama",
+          "use": "both",
+          "lat": -6.9491449,
+          "lon": 107.7124251,
+          "toPlatformMin": 2
+        }
+      ],
+      "placeholder": [
+        "minBeforeDepartureMin"
+      ]
+    },
+    "rancaekek": {
+      "name": "Stasiun Rancaekek",
+      "gapekaCode": "RCK",
+      "osmStopNode": 10693253652,
+      "minBeforeDepartureMin": 5,
+      "entrances": [
+        {
+          "id": "Keberangkatan",
+          "name": "Pintu keberangkatan",
+          "use": "entry",
+          "lat": -6.9651080,
+          "lon": 107.7558597,
+          "toPlatformMin": 2
+        },
+        {
+          "id": "Kedatangan",
+          "name": "Pintu kedatangan",
+          "use": "exit",
+          "lat": -6.9649363,
+          "lon": 107.7556574,
+          "toPlatformMin": 2
+        }
+      ],
+      "placeholder": [
+        "minBeforeDepartureMin"
+      ]
+    },
+    "haurpugur": {
+      "name": "Stasiun Haurpugur",
+      "gapekaCode": "HRP",
+      "osmStopNode": 10693478235,
+      "minBeforeDepartureMin": 5,
+      "entrances": [
+        {
+          "id": "utama",
+          "name": "Pintu utama",
+          "use": "both",
+          "lat": -6.9804930,
+          "lon": 107.7992577,
+          "toPlatformMin": 2
+        }
+      ],
+      "placeholder": [
+        "minBeforeDepartureMin"
+      ]
+    },
+    "cicalengka": {
+      "name": "Stasiun Cicalengka",
+      "gapekaCode": "CCL",
+      "osmStopNode": 11874360196,
+      "minBeforeDepartureMin": 5,
+      "entrances": [
+        {
+          "id": "keberangkatan",
+          "name": "Pintu keberangkatan",
+          "use": "entry",
+          "lat": -6.9812352,
+          "lon": 107.8326474,
+          "toPlatformMin": 2
+        },
+        {
+          "id": "kedatangan",
+          "name": "Pintu kedatangan",
+          "use": "exit",
+          "lat": -6.9808003,
+          "lon": 107.8322556,
+          "toPlatformMin": 2
+        }
+      ],
+      "placeholder": [
+        "minBeforeDepartureMin"
+      ]
+    },
+    "nagreg": {
+      "name": "Stasiun Nagreg",
+      "gapekaCode": "NG",
+      "osmStopNode": 9961298138,
+      "minBeforeDepartureMin": 5,
+      "entrances": [
+        {
+          "id": "utama",
+          "name": "Pintu utama",
+          "use": "both",
+          "lat": -7.0183479,
+          "lon": 107.8862127,
+          "toPlatformMin": 2
+        }
+      ],
+      "placeholder": [
+        "minBeforeDepartureMin"
+      ]
+    },
+    "leles": {
+      "name": "Stasiun Leles",
+      "gapekaCode": "LL",
+      "osmStopNode": 535300018,
+      "minBeforeDepartureMin": 5,
+      "entrances": [
+        {
+          "id": "utama",
+          "name": "Pintu utama",
+          "use": "both",
+          "lat": -7.0844959,
+          "lon": 107.8996173,
+          "toPlatformMin": 2
+        }
+      ],
+      "placeholder": [
+        "minBeforeDepartureMin"
+      ]
+    },
+    "karangsari": {
+      "name": "Stasiun Karangsari",
+      "gapekaCode": "KRAI",
+      "osmStopNode": 7206399183,
+      "minBeforeDepartureMin": 5,
+      "entrances": [
+        {
+          "id": "utama",
+          "name": "Pintu utama",
+          "use": "both",
+          "lat": -7.0982575,
+          "lon": 107.9312002,
+          "toPlatformMin": 2
+        }
+      ],
+      "placeholder": [
+        "minBeforeDepartureMin"
+      ]
+    },
+    "leuwigoong": {
+      "name": "Stasiun Leuwigoong",
+      "gapekaCode": "LO",
+      "osmStopNode": 10694286200,
+      "minBeforeDepartureMin": 5,
+      "entrances": [
+        {
+          "id": "utama",
+          "name": "Pintu utama",
+          "lat": -7.1029641,
+          "lon": 107.9585714,
+          "toPlatformMin": 2
+        }
+      ],
+      "placeholder": [
+        "minBeforeDepartureMin",
+        "entrances"
+      ]
+    },
+    "cibatu": {
+      "name": "Stasiun Cibatu",
+      "gapekaCode": "CB",
+      "osmStopNode": 10314211373,
+      "minBeforeDepartureMin": 5,
+      "entrances": [
+        {
+          "id": "utama",
+          "name": "Pintu utama",
+          "lat": -7.0997388,
+          "lon": 107.9803087,
+          "toPlatformMin": 2
+        }
+      ],
+      "placeholder": [
+        "minBeforeDepartureMin",
+        "entrances"
+      ]
+    },
+    "pasirjengkol": {
+      "name": "Stasiun Pasirjengkol",
+      "gapekaCode": "PSJ",
+      "osmStopNode": 9961235587,
+      "minBeforeDepartureMin": 5,
+      "entrances": [
+        {
+          "id": "utama",
+          "name": "Pintu utama",
+          "lat": -7.129161,
+          "lon": 107.9923073,
+          "toPlatformMin": 2
+        }
+      ],
+      "placeholder": [
+        "minBeforeDepartureMin",
+        "entrances"
+      ]
+    },
+    "wanaraja": {
+      "name": "Stasiun Wanaraja",
+      "gapekaCode": "WNR",
+      "osmStopNode": 9961258726,
+      "minBeforeDepartureMin": 5,
+      "entrances": [
+        {
+          "id": "utama",
+          "name": "Pintu utama",
+          "lat": -7.1658406,
+          "lon": 107.9762771,
+          "toPlatformMin": 2
+        }
+      ],
+      "placeholder": [
+        "minBeforeDepartureMin",
+        "entrances"
+      ]
+    },
+    "garut": {
+      "name": "Stasiun Garut",
+      "gapekaCode": "GRT",
+      "osmStopNode": 10694286203,
+      "minBeforeDepartureMin": 5,
+      "entrances": [
+        {
+          "id": "utama",
+          "name": "Pintu utama",
+          "lat": -7.213396,
+          "lon": 107.9023246,
+          "toPlatformMin": 2
+        }
+      ],
+      "placeholder": [
+        "minBeforeDepartureMin",
+        "entrances"
+      ]
+    }
+  }
+}

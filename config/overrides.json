@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "note": "Temporary changes (from/to dates) and weekly rules (days). Types: closeRoute, replaceGeometry, changeHours, changeHeadway, shortTurn (runs only fromStop..toStop, OSM node IDs).",
+  "overrides": [
+    {
+      "id": "mjt-k3-minggu-baleendah-bec",
+      "type": "shortTurn",
+      "route": "18766208",
+      "days": [
+        "sun"
+      ],
+      "from": null,
+      "to": null,
+      "fromStop": "12626499677",
+      "toStop": "5825243776",
+      "note": "Hari Minggu Koridor 3 hanya melayani Matahari Land – BEC."
+    },
+    {
+      "id": "mjt-k3-minggu-bec-baleendah",
+      "type": "shortTurn",
+      "route": "18766207",
+      "days": [
+        "sun"
+      ],
+      "from": null,
+      "to": null,
+      "fromStop": "5825243776",
+      "toStop": "12626499679",
+      "note": "Hari Minggu Koridor 3 hanya melayani BEC – Masjid Jami' Baitul Huda B."
+    }
+  ]
+}
