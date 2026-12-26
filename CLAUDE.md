@@ -117,17 +117,20 @@ Colours #0985AB (actions, origin pin), #00A64F (TfB button, destination pin),
   (headway/hours in modeDefaults were edited by hand; unconfirmed whether
   those are TfB's values), quality ratings (priority now comes only from the
   quality score), report form URL, site bbox.
-- Not done: Cloudflare Pages project + secrets, first Nominatim/ORS cache
-  runs, continuesAs links, real-phone test, Geofabrik extract (cross streets
-  and search index currently come only from route ways), git repo for this
-  folder, code licence (MIT suggested in spec, not decided).
+- Repo: github.com/transportforbandung/Linraya (LICENSE AGPL-3.0, Dec 2026;
+  package.json still says UNLICENSED). Hosting: Cloudflare Pages Git
+  integration, build command `bash tools/cf-build.sh`; the GitHub workflow
+  only checks and, weekly, commits new routes or calls the deploy hook.
+- Not done: Cloudflare Pages project + CF_DEPLOY_HOOK secret, first
+  Nominatim/ORS cache runs, continuesAs links, real-phone test, Geofabrik
+  extract (cross streets and search index currently come only from route ways).
 
 ## Next steps
 
 1. Naufal: confirm or replace placeholder values (fares, service values,
    priorities + reasons, routing weights, station entrances); set continuesAs.
-2. Create the git repo, Cloudflare Pages project `linraya`, secrets
-   CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, ORS_API_KEY.
+2. Cloudflare Pages project `linraya` connected to the GitHub repo, deploy
+   hook secret CF_DEPLOY_HOOK, ORS_API_KEY for the cache job.
 3. Test on a floor-tier phone (Helio G81 / Unisoc T612): search time, first load.
 4. Geofabrik Java extract (osmium crop) for cross-street names, a fuller
    search index and the coverage map. No Overpass.

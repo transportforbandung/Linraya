@@ -170,13 +170,18 @@ First load (brotli, as served by Cloudflare): data ≈ 520 KB, MapLibre ≈
 
 ## Deploy
 
-`.github/workflows/build-and-deploy.yml` runs weekly (after TfB's export), on
-push to main, on pull requests and by hand: sparse checkout of TfB data,
-merge new routes into networks.json, import, schema validation, tests, build,
-then `wrangler pages deploy` to the Cloudflare Pages project `linraya`
-(pull requests get a preview URL). Needs repository secrets
-`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`; without them the deploy
-step is skipped. `dist/_headers` makes data files immutable and the manifest
+Cloudflare Pages builds the site itself (Git integration, project `linraya`):
+build command `bash tools/cf-build.sh`, output directory `dist`, environment
+variable `NODE_VERSION=22`. The script fetches only TfB's route data (sparse
+clone), merges new routes, imports, validates, tests and builds; every push to
+main is deployed, every pull request gets a preview URL.
+
+`.github/workflows/build-and-deploy.yml` runs the same checks on push, on pull
+requests, weekly (after TfB's export) and by hand. The weekly run commits new
+routes and the import report; that push makes Cloudflare rebuild. When nothing
+changed in the config it calls the Pages deploy hook instead (repository
+secret `CF_DEPLOY_HOOK`), so changed route geometry is still picked up.
+`dist/_headers` makes data files immutable and the manifest
 uncached. For GitHub Pages as a backup, publish the same `dist/`.
 
 ## Slow cache jobs

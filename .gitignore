@@ -5,3 +5,6 @@ data/tfb/routes.json
 build/
 dist/
 # Kept in git: data/tfb/import-report.json, data/cache/ (API result caches)
+
+# TfB route data fetched by tools/cf-build.sh
+tfb/

@@ -1,4 +1,4 @@
-name: Build and deploy Linraya
+name: Build and check Linraya
 
 on:
   workflow_dispatch:
@@ -67,29 +67,31 @@ jobs:
           name: validation-report
           path: build/report/
 
-      # Needs repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID, and a
-      # Cloudflare Pages project named "linraya". Pull requests get a preview URL.
-      # A step's own env is not visible in its `if`, and secrets cannot be read there:
-      # check for the token in a step of its own (prints only true/false).
-      - name: Check for Cloudflare token
-        id: cf
-        env:
-          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: if [ -n "$CF_TOKEN" ]; then echo "ok=true"; else echo "ok=false"; fi >> "$GITHUB_OUTPUT"
-
-      - name: Deploy to Cloudflare Pages
-        if: steps.cf.outputs.ok == 'true' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=linraya --branch=${{ github.head_ref || github.ref_name }}
-
+      # Deploys are done by Cloudflare Pages (Git integration, build command
+      # tools/cf-build.sh): it builds every push and pull request itself. This
+      # workflow checks the same build and, weekly, picks up TfB's new route data.
       - name: Commit config and import report
+        id: commit
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: |
           git config user.name "GitHub Actions"
           git config user.email "actions@github.com"
           git add config/networks.json data/tfb/import-report.json
-          git commit -m "Data: import route data from TfB" || echo "No changes"
-          git push
+          if git commit -m "Data: import route data from TfB"; then
+            git push
+            echo "pushed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No changes"
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      # A push above makes Cloudflare rebuild. Without one, TfB's route geometry may
+      # still have changed: ask Cloudflare to rebuild through the deploy hook
+      # (repository secret CF_DEPLOY_HOOK; the URL from Pages > Settings > Builds > Deploy hooks).
+      - name: Trigger Cloudflare Pages build
+        if: steps.commit.outputs.pushed == 'false'
+        env:
+          HOOK: ${{ secrets.CF_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "No CF_DEPLOY_HOOK secret: skipped"; exit 0; fi
+          curl -fsS -X POST "$HOOK" > /dev/null && echo "Cloudflare build requested"
