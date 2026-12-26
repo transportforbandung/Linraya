@@ -65,6 +65,7 @@ const shellUrls = ['./', ...shell.map(f => path.relative(OUT, f).split(path.sep)
 const swPath = path.join(OUT, 'sw.js');
 fs.writeFileSync(swPath, fs.readFileSync(swPath, 'utf-8').replace('__APP_VERSION__', appVersion).replace('__SHELL_FILES__', JSON.stringify(shellUrls)));
 
+// Cache rules must not overlap: Cloudflare joins the values of every matching rule.
 fs.writeFileSync(path.join(OUT, '_headers'), `/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
@@ -73,7 +74,7 @@ fs.writeFileSync(path.join(OUT, '_headers'), `/*
 /data/manifest.json
   Cache-Control: no-cache
 
-/data/*
+/data/${manifest.version}/*
   Cache-Control: public, max-age=31536000, immutable
 
 /sw.js

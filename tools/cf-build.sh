@@ -13,7 +13,7 @@ rm -rf tfb
 git clone --quiet --depth 1 --filter=blob:none --sparse \
   https://github.com/transportforbandung/transportforbandung.github.io tfb
 git -C tfb sparse-checkout set --no-cone \
-  route-data/routes.json route-data/update-report.json route-data/osm
+  /route-data/routes.json /route-data/update-report.json /route-data/osm/
 
 # New TfB routes are added for this build only; the weekly GitHub Action commits them.
 node tools/build-networks-config.mjs tfb --merge

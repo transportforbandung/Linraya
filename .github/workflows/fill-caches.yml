@@ -27,8 +27,8 @@ jobs:
           repository: transportforbandung/transportforbandung.github.io
           path: tfb
           sparse-checkout: |
-            route-data/routes.json
-            route-data/osm
+            /route-data/routes.json
+            /route-data/osm/
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v7
         with:
